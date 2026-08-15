@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="今日の運勢を占うデジタルおみくじ。引くたびに違う結果とアドバイスが楽しめます。">
+<title>デジタルおみくじ ― 今日の運試し</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 和柄の背景装飾 -->
+  <div class="bg-decoration" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <h1 class="site-title">
+        <span class="title-sub">DIGITAL</span>
+        <span class="title-main">おみくじ</span>
+      </h1>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="ダークモード・ライトモード切り替え">
+        <span class="theme-icon">🌙</span>
+      </button>
+    </div>
+    <p class="site-lead">箱をタップして、今日の運勢を占ってみましょう</p>
+  </header>
+
+  <main class="main">
+
+    <section class="omikuji-stage" aria-label="おみくじを引くエリア">
+
+      <div class="box-wrap">
+        <button id="drawButton" class="omikuji-box" type="button" aria-live="polite">
+          <span class="box-lid">
+            <span class="box-kanji">運</span>
+          </span>
+          <span class="box-body"></span>
+          <span class="box-hint">クリックして引く</span>
+        </button>
+      </div>
+
+      <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+      <div id="resultCard" class="result-card" hidden>
+        <div class="result-rank-wrap">
+          <p class="result-rank" id="resultRank">大吉</p>
+        </div>
+        <p class="result-poem" id="resultPoem"></p>
+
+        <dl class="result-details" id="resultDetails">
+          <div class="detail-row">
+            <dt>💰 金運</dt><dd id="detailMoney"></dd>
+          </div>
+          <div class="detail-row">
+            <dt>💕 恋愛運</dt><dd id="detailLove"></dd>
+          </div>
+          <div class="detail-row">
+            <dt>📚 学業・仕事運</dt><dd id="detailWork"></dd>
+          </div>
+          <div class="detail-row">
+            <dt>🍀 健康運</dt><dd id="detailHealth"></dd>
+          </div>
+        </dl>
+
+        <p class="result-advice" id="resultAdvice"></p>
+
+        <div class="result-actions">
+          <button id="shareButton" class="btn btn-outline" type="button">結果をコピー</button>
+          <button id="retryButton" class="btn btn-primary" type="button">もう一度引く</button>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="history-section" aria-label="おみくじの履歴">
+      <div class="history-header">
+        <h2>今までの結果</h2>
+        <button id="clearHistory" class="btn btn-text" type="button">履歴を消す</button>
+      </div>
+      <ol id="historyList" class="history-list">
+        <li class="history-empty" id="historyEmpty">まだ何も引いていません</li>
+      </ol>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Digital Omikuji — HTML / CSS / JavaScript で制作</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
